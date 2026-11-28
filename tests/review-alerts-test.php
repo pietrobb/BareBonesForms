@@ -104,6 +104,9 @@ bbf_alert_form_seen($recordConfig, 'seenform');
 check_alert(bbf_alert_form_known($recordConfig, 'seenform'), 'a served definition marks the form as known');
 mkdir($root . '/submissions/stored', 0700, true);
 check_alert(bbf_alert_form_known($recordConfig, 'stored'), 'a form with stored submissions is known');
+$retiredConfig = $recordConfig + ['retired_forms' => ['stored', 'seenform']];
+check_alert(!bbf_alert_form_known($retiredConfig, 'stored') && !bbf_alert_form_known($retiredConfig, 'seenform')
+    && is_dir($root . '/submissions/stored'), 'a retired form is not alerted although its submissions stay');
 
 // ─── Delivery failure from the runner ────────────────────────────
 $outbox = $root . '/submissions/.delivery/kontakt/bbf_1.json';

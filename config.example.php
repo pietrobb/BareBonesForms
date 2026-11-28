@@ -157,6 +157,9 @@ return [
     // The same problem on the same form is emailed at most once per this many seconds; repeats are
     // counted and included in the next email.
     'error_notify_interval' => 3600,
+    // Form ids you removed on purpose (definition deleted, stored submissions kept). Requests from old
+    // pages or cached copies still get 404, but are no longer reported as "Form not found".
+    'retired_forms' => [],
     // selfcheck asks GitHub once a day whether a newer release exists and reports each new version
     // once to error_notify. Set to false to never contact GitHub.
     'update_check' => true,

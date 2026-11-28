@@ -350,8 +350,9 @@ function bbf_alert_selfcheck(array $config, ?callable $smtpProbe = null, ?callab
     ];
 }
 
-/** A 404 is worth an alert only for a form that has existed here; random IDs from bots are not. */
+/** A 404 is worth an alert only for a form that has existed here and was not retired on purpose; random IDs from bots are not. */
 function bbf_alert_form_known(array $config, string $formId): bool {
+    if (in_array($formId, (array)($config['retired_forms'] ?? []), true)) return false;
     $root = rtrim((string)($config['submissions_dir'] ?? __DIR__ . '/submissions'), '/\\');
     return is_file(bbf_alert_dir($config) . '/.forms_seen/' . $formId)
         || is_dir($root . '/' . $formId) || is_file($root . '/' . $formId . '.csv') || is_dir($root . '/.delivery/' . $formId);

@@ -2095,7 +2095,7 @@ php maintenance.php alerts-test   # confirm the alert email reaches you</pre><bu
     <li><strong>The log is not public.</strong> It lives in <code>logs_dir</code>, which the shipped <code>.htaccess</code> denies (its comments include the equivalent nginx rule).</li>
 </ul>
 
-<p>Retiring a form on purpose? Pages that still embed it will keep reporting &ldquo;Form not found&rdquo; (at most hourly). Remove the embed, or delete <code>logs_dir/.forms_seen/&lt;form-id&gt;</code> if the form never stored submissions.</p>
+<p>Retiring a form on purpose? Pages that still embed it keep reporting &ldquo;Form not found&rdquo; (at most hourly), and so do visitors&rsquo; cached copies of those pages. Remove the embed and list the form id in <code>'retired_forms' =&gt; ['old-form']</code> in <code>config.php</code>: requests for it still get 404, but are not reported. Stored submissions stay where they are.</p>
 
 <!-- ============================================================ -->
 <h2 id="production">Production Checklist</h2>

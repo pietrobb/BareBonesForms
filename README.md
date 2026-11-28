@@ -1021,7 +1021,7 @@ If the whole server or PHP is down, nothing in BareBonesForms can run to tell yo
 - **The log cannot fill the disk.** `incidents.log` rotates after 1 MB, or after 5 MB when `error_notify` is empty and nothing reads it.
 - **The log is not public.** It lives in `logs_dir`, which the shipped `.htaccess` denies (its comments include the equivalent nginx rule).
 
-Retiring a form on purpose? Pages that still embed it keep reporting "Form not found" (at most hourly). Remove the embed, or delete `logs_dir/.forms_seen/<form-id>` if the form never stored submissions.
+Retiring a form on purpose? Pages that still embed it keep reporting "Form not found" (at most hourly), and so do visitors' cached copies of those pages. Remove the embed and list the form id in `'retired_forms' => ['old-form']` in `config.php`: requests for it still get 404, but are not reported. Stored submissions stay where they are.
 
 ---
 
