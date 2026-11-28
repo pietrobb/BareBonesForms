@@ -3,7 +3,7 @@
 All notable changes to BareBonesForms. Upgrade steps are in the [README](README.md#upgrading).
 Items marked **Breaking** need action when you upgrade an existing installation.
 
-## [Unreleased]
+## [2.2.1] — 2026-11-28
 
 ### Added
 - **`retired_forms`** in `config.php`: list the ids of forms you removed on purpose. Old pages and visitors' cached copies that still ask for them get 404 as before, but no longer cause "Form not found" alerts. Their stored submissions stay in place.

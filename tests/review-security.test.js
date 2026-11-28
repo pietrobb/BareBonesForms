@@ -352,7 +352,8 @@ test('module renderer and pending redirect resist duplicate submit in real Chrom
             'http://127.0.0.1:' + fs.readFileSync(portFile, 'utf8').trim() + '/page.html?mode=' + mode];
         if (process.platform !== 'win32' && process.getuid?.() === 0) args.unshift('--no-sandbox');
         // Real time and a loopback result channel: virtual time stalls during pending navigation.
-        const browser = spawn(browserExecutable(), args, { stdio: 'ignore', windowsHide: true });
+        // Own process group on POSIX: helper processes keep writing the profile unless the whole group is killed.
+        const browser = spawn(browserExecutable(), args, { stdio: 'ignore', windowsHide: true, detached: process.platform !== 'win32' });
         const resultFile = path.join(temporary, mode + '.json');
         try {
             const deadline = Date.now() + 25000;
@@ -361,7 +362,7 @@ test('module renderer and pending redirect resist duplicate submit in real Chrom
             assert.deepEqual(JSON.parse(fs.readFileSync(resultFile, 'utf8')).errors, [], mode);
         } finally {
             if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(browser.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true });
-            else browser.kill();
+            else { try { process.kill(-browser.pid, 'SIGKILL'); } catch { browser.kill('SIGKILL'); } }
             if (browser.exitCode === null && browser.signalCode === null) await new Promise(resolve => browser.once('close', resolve));
         }
         }
